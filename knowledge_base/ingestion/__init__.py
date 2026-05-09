@@ -1,0 +1,1 @@
+"""Knowledge base ingestion components for 3GPP specifications and telecom documents."""

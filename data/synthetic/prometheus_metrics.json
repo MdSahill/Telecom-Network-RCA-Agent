@@ -1,0 +1,293 @@
+{
+  "metrics": {
+    "tower_metrics": {
+      "TOWER_US_WEST_001": {
+        "timestamp": "2024-01-15T10:30:00Z",
+        "location": {
+          "latitude": 37.7749,
+          "longitude": -122.4194,
+          "city": "San Francisco",
+          "state": "CA"
+        },
+        "cell_metrics": {
+          "RSRP": -85.2,
+          "RSRQ": -12.5,
+          "SINR": 18.3,
+          "throughput_mbps": 145.7,
+          "connected_users": 234,
+          "max_capacity": 500,
+          "utilization_percent": 46.8,
+          "handover_success_rate": 98.2,
+          "call_drop_rate": 0.8
+        },
+        "hardware_status": {
+          "temperature_celsius": 42.3,
+          "cpu_utilization": 34.2,
+          "memory_utilization": 67.8,
+          "power_consumption_watts": 1250,
+          "alarm_count": 0,
+          "status": "healthy"
+        },
+        "traffic_metrics": {
+          "data_volume_gb": 1247.3,
+          "voice_minutes": 8934,
+          "sms_count": 2847,
+          "peak_hour_utilization": 89.4,
+          "average_session_duration_minutes": 45.2
+        }
+      },
+      "TOWER_US_WEST_002": {
+        "timestamp": "2024-01-15T10:30:00Z",
+        "location": {
+          "latitude": 37.7849,
+          "longitude": -122.4094,
+          "city": "San Francisco",
+          "state": "CA"
+        },
+        "cell_metrics": {
+          "RSRP": -92.7,
+          "RSRQ": -15.2,
+          "SINR": 12.1,
+          "throughput_mbps": 89.3,
+          "connected_users": 487,
+          "max_capacity": 500,
+          "utilization_percent": 97.4,
+          "handover_success_rate": 94.7,
+          "call_drop_rate": 2.3
+        },
+        "hardware_status": {
+          "temperature_celsius": 58.7,
+          "cpu_utilization": 89.3,
+          "memory_utilization": 94.2,
+          "power_consumption_watts": 1450,
+          "alarm_count": 3,
+          "status": "degraded"
+        },
+        "traffic_metrics": {
+          "data_volume_gb": 2134.7,
+          "voice_minutes": 15247,
+          "sms_count": 4829,
+          "peak_hour_utilization": 99.2,
+          "average_session_duration_minutes": 38.7
+        }
+      },
+      "TOWER_US_EAST_001": {
+        "timestamp": "2024-01-15T10:30:00Z",
+        "location": {
+          "latitude": 40.7128,
+          "longitude": -74.0060,
+          "city": "New York",
+          "state": "NY"
+        },
+        "cell_metrics": {
+          "RSRP": -78.4,
+          "RSRQ": -8.9,
+          "SINR": 23.7,
+          "throughput_mbps": 267.4,
+          "connected_users": 156,
+          "max_capacity": 500,
+          "utilization_percent": 31.2,
+          "handover_success_rate": 99.6,
+          "call_drop_rate": 0.2
+        },
+        "hardware_status": {
+          "temperature_celsius": 38.9,
+          "cpu_utilization": 28.7,
+          "memory_utilization": 52.3,
+          "power_consumption_watts": 1150,
+          "alarm_count": 0,
+          "status": "healthy"
+        },
+        "traffic_metrics": {
+          "data_volume_gb": 934.2,
+          "voice_minutes": 6738,
+          "sms_count": 1923,
+          "peak_hour_utilization": 67.8,
+          "average_session_duration_minutes": 52.1
+        }
+      }
+    },
+    "core_network_metrics": {
+      "AMF_US_WEST": {
+        "timestamp": "2024-01-15T10:30:00Z",
+        "region": "US_WEST",
+        "service_metrics": {
+          "registration_attempts": 15847,
+          "registration_successes": 15632,
+          "registration_success_rate": 98.6,
+          "authentication_failures": 127,
+          "service_requests": 23456,
+          "service_request_success_rate": 99.2,
+          "average_response_time_ms": 45.3
+        },
+        "resource_metrics": {
+          "cpu_utilization": 67.4,
+          "memory_utilization": 78.9,
+          "active_sessions": 12847,
+          "max_sessions": 20000,
+          "session_utilization": 64.2
+        },
+        "connectivity": {
+          "connected_gnbs": 47,
+          "total_gnbs": 50,
+          "connectivity_rate": 94.0,
+          "n2_interface_status": "up",
+          "sbi_interface_status": "up"
+        }
+      },
+      "SMF_US_WEST": {
+        "timestamp": "2024-01-15T10:30:00Z",
+        "region": "US_WEST",
+        "session_metrics": {
+          "pdu_session_establishments": 8934,
+          "pdu_session_establishment_success_rate": 97.8,
+          "pdu_session_modifications": 3472,
+          "pdu_session_releases": 8721,
+          "active_pdu_sessions": 9847
+        },
+        "qos_metrics": {
+          "guaranteed_bit_rate_violations": 23,
+          "packet_delay_budget_violations": 89,
+          "packet_error_loss_rate": 0.0034,
+          "average_latency_ms": 12.7
+        },
+        "upf_connectivity": {
+          "connected_upfs": 8,
+          "total_upfs": 10,
+          "upf_connectivity_rate": 80.0,
+          "n4_interface_status": "degraded"
+        }
+      },
+      "UPF_US_WEST": {
+        "timestamp": "2024-01-15T10:30:00Z",
+        "region": "US_WEST",
+        "traffic_metrics": {
+          "uplink_throughput_gbps": 12.4,
+          "downlink_throughput_gbps": 45.7,
+          "packet_forwarding_rate": 2847392,
+          "packet_drop_rate": 0.0012,
+          "active_bearers": 15637
+        },
+        "resource_metrics": {
+          "cpu_utilization": 82.3,
+          "memory_utilization": 76.8,
+          "bandwidth_utilization": 68.4,
+          "storage_utilization": 34.7
+        }
+      }
+    },
+    "transport_metrics": {
+      "BACKHAUL_SF_001": {
+        "timestamp": "2024-01-15T10:30:00Z",
+        "link_id": "BACKHAUL_SF_001",
+        "source": "TOWER_US_WEST_001",
+        "destination": "CORE_US_WEST",
+        "interface_metrics": {
+          "bandwidth_mbps": 1000,
+          "utilization_percent": 73.4,
+          "packet_loss_rate": 0.0008,
+          "latency_ms": 2.3,
+          "jitter_ms": 0.4,
+          "error_rate": 0.0001
+        },
+        "protocol_status": {
+          "sctp_associations": 4,
+          "sctp_association_status": "established",
+          "ip_connectivity": "up",
+          "routing_status": "optimal"
+        }
+      },
+      "BACKHAUL_SF_002": {
+        "timestamp": "2024-01-15T10:30:00Z",
+        "link_id": "BACKHAUL_SF_002",
+        "source": "TOWER_US_WEST_002",
+        "destination": "CORE_US_WEST",
+        "interface_metrics": {
+          "bandwidth_mbps": 1000,
+          "utilization_percent": 94.7,
+          "packet_loss_rate": 0.0034,
+          "latency_ms": 8.7,
+          "jitter_ms": 2.1,
+          "error_rate": 0.0015
+        },
+        "protocol_status": {
+          "sctp_associations": 3,
+          "sctp_association_status": "degraded",
+          "ip_connectivity": "up",
+          "routing_status": "suboptimal"
+        }
+      }
+    }
+  },
+  "alerts": [
+    {
+      "alert_id": "ALM_001",
+      "timestamp": "2024-01-15T10:25:00Z",
+      "severity": "critical",
+      "source": "TOWER_US_WEST_002",
+      "category": "performance",
+      "title": "High Cell Utilization",
+      "description": "Cell utilization has exceeded 95% threshold for more than 10 minutes",
+      "metrics": {
+        "current_utilization": 97.4,
+        "threshold": 95.0,
+        "duration_minutes": 15
+      }
+    },
+    {
+      "alert_id": "ALM_002",
+      "timestamp": "2024-01-15T10:28:00Z",
+      "severity": "high",
+      "source": "SMF_US_WEST",
+      "category": "connectivity",
+      "title": "UPF Connectivity Degraded",
+      "description": "2 out of 10 UPF connections are down, affecting service capacity",
+      "metrics": {
+        "connected_upfs": 8,
+        "total_upfs": 10,
+        "impact_percent": 20
+      }
+    },
+    {
+      "alert_id": "ALM_003",
+      "timestamp": "2024-01-15T10:30:00Z",
+      "severity": "medium",
+      "source": "BACKHAUL_SF_002",
+      "category": "transport",
+      "title": "Increased Packet Loss",
+      "description": "Packet loss rate has increased above normal levels",
+      "metrics": {
+        "current_loss_rate": 0.0034,
+        "normal_loss_rate": 0.0005,
+        "threshold": 0.003
+      }
+    }
+  ],
+  "historical_trends": {
+    "last_24_hours": {
+      "total_alerts": 47,
+      "critical_alerts": 3,
+      "high_alerts": 12,
+      "medium_alerts": 18,
+      "low_alerts": 14,
+      "top_alert_categories": [
+        {"category": "performance", "count": 15},
+        {"category": "connectivity", "count": 12},
+        {"category": "hardware", "count": 9},
+        {"category": "transport", "count": 7},
+        {"category": "security", "count": 4}
+      ],
+      "peak_alert_hours": [
+        {"hour": "09:00", "count": 8},
+        {"hour": "14:00", "count": 12},
+        {"hour": "19:00", "count": 15}
+      ]
+    },
+    "network_performance": {
+      "average_throughput_mbps": 187.3,
+      "average_latency_ms": 15.4,
+      "overall_availability": 99.7,
+      "service_quality_index": 0.94
+    }
+  }
+}

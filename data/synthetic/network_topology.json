@@ -1,0 +1,402 @@
+{
+  "network_topology": {
+    "regions": {
+      "US_WEST": {
+        "region_id": "US_WEST",
+        "name": "US West Coast",
+        "coordinates": {
+          "center_lat": 37.7749,
+          "center_lng": -122.4194
+        },
+        "core_network": {
+          "amf_instances": [
+            {
+              "id": "AMF_US_WEST_001",
+              "status": "active",
+              "load": 67.4,
+              "served_gnbs": 25,
+              "active_users": 12847
+            },
+            {
+              "id": "AMF_US_WEST_002",
+              "status": "active",
+              "load": 52.3,
+              "served_gnbs": 25,
+              "active_users": 9634
+            }
+          ],
+          "smf_instances": [
+            {
+              "id": "SMF_US_WEST_001",
+              "status": "active",
+              "load": 73.2,
+              "active_sessions": 9847
+            },
+            {
+              "id": "SMF_US_WEST_002",
+              "status": "degraded",
+              "load": 89.7,
+              "active_sessions": 12456
+            }
+          ],
+          "upf_instances": [
+            {
+              "id": "UPF_US_WEST_001",
+              "status": "active",
+              "location": "San Francisco",
+              "throughput_gbps": 45.7,
+              "served_areas": ["SF_CENTRAL", "SF_NORTH"]
+            },
+            {
+              "id": "UPF_US_WEST_002",
+              "status": "active",
+              "location": "San Jose",
+              "throughput_gbps": 32.4,
+              "served_areas": ["SJ_DOWNTOWN", "SJ_WEST"]
+            },
+            {
+              "id": "UPF_US_WEST_003",
+              "status": "maintenance",
+              "location": "Oakland",
+              "throughput_gbps": 0.0,
+              "served_areas": ["OAK_EAST", "OAK_CENTRAL"]
+            }
+          ]
+        },
+        "access_network": {
+          "gnb_sites": [
+            {
+              "id": "gNB_SF_001",
+              "location": {
+                "lat": 37.7749,
+                "lng": -122.4194,
+                "address": "Downtown San Francisco"
+              },
+              "status": "active",
+              "cells": [
+                {
+                  "cell_id": "CELL_SF_001_001",
+                  "frequency_band": "n78",
+                  "bandwidth_mhz": 100,
+                  "max_users": 500,
+                  "current_users": 234,
+                  "coverage_radius_km": 1.2
+                },
+                {
+                  "cell_id": "CELL_SF_001_002",
+                  "frequency_band": "n41",
+                  "bandwidth_mhz": 80,
+                  "max_users": 300,
+                  "current_users": 187,
+                  "coverage_radius_km": 0.8
+                }
+              ],
+              "backhaul": {
+                "connection_type": "fiber",
+                "capacity_mbps": 1000,
+                "utilization": 73.4,
+                "latency_ms": 2.3
+              },
+              "neighbors": ["gNB_SF_002", "gNB_SF_003", "gNB_SF_007"]
+            },
+            {
+              "id": "gNB_SF_002",
+              "location": {
+                "lat": 37.7849,
+                "lng": -122.4094,
+                "address": "Mission District San Francisco"
+              },
+              "status": "degraded",
+              "cells": [
+                {
+                  "cell_id": "CELL_SF_002_001",
+                  "frequency_band": "n78",
+                  "bandwidth_mhz": 100,
+                  "max_users": 500,
+                  "current_users": 487,
+                  "coverage_radius_km": 1.0
+                }
+              ],
+              "backhaul": {
+                "connection_type": "fiber",
+                "capacity_mbps": 1000,
+                "utilization": 94.7,
+                "latency_ms": 8.7
+              },
+              "neighbors": ["gNB_SF_001", "gNB_SF_004", "gNB_SF_008"],
+              "issues": [
+                "High utilization",
+                "Increased latency",
+                "Packet loss detected"
+              ]
+            },
+            {
+              "id": "gNB_SJ_001",
+              "location": {
+                "lat": 37.3382,
+                "lng": -121.8863,
+                "address": "Downtown San Jose"
+              },
+              "status": "active",
+              "cells": [
+                {
+                  "cell_id": "CELL_SJ_001_001",
+                  "frequency_band": "n77",
+                  "bandwidth_mhz": 100,
+                  "max_users": 400,
+                  "current_users": 298,
+                  "coverage_radius_km": 1.5
+                },
+                {
+                  "cell_id": "CELL_SJ_001_002",
+                  "frequency_band": "n78",
+                  "bandwidth_mhz": 80,
+                  "max_users": 350,
+                  "current_users": 156,
+                  "coverage_radius_km": 1.2
+                }
+              ],
+              "backhaul": {
+                "connection_type": "microwave",
+                "capacity_mbps": 800,
+                "utilization": 56.3,
+                "latency_ms": 4.1
+              },
+              "neighbors": ["gNB_SJ_002", "gNB_SJ_003"]
+            }
+          ]
+        },
+        "transport_network": {
+          "fiber_links": [
+            {
+              "link_id": "FIBER_SF_CORE_001",
+              "endpoints": ["gNB_SF_001", "CORE_US_WEST"],
+              "capacity_gbps": 10,
+              "utilization": 73.4,
+              "status": "active",
+              "redundancy": "protected"
+            },
+            {
+              "link_id": "FIBER_SF_CORE_002",
+              "endpoints": ["gNB_SF_002", "CORE_US_WEST"],
+              "capacity_gbps": 10,
+              "utilization": 94.7,
+              "status": "congested",
+              "redundancy": "protected"
+            }
+          ],
+          "microwave_links": [
+            {
+              "link_id": "MW_SJ_001",
+              "endpoints": ["gNB_SJ_001", "RELAY_SJ_001"],
+              "capacity_mbps": 800,
+              "utilization": 56.3,
+              "status": "active",
+              "frequency_ghz": 28,
+              "weather_sensitivity": "high"
+            }
+          ]
+        }
+      },
+      "US_EAST": {
+        "region_id": "US_EAST",
+        "name": "US East Coast",
+        "coordinates": {
+          "center_lat": 40.7128,
+          "center_lng": -74.0060
+        },
+        "core_network": {
+          "amf_instances": [
+            {
+              "id": "AMF_US_EAST_001",
+              "status": "active",
+              "load": 45.7,
+              "served_gnbs": 35,
+              "active_users": 18394
+            }
+          ],
+          "smf_instances": [
+            {
+              "id": "SMF_US_EAST_001",
+              "status": "active",
+              "load": 62.8,
+              "active_sessions": 15637
+            }
+          ],
+          "upf_instances": [
+            {
+              "id": "UPF_US_EAST_001",
+              "status": "active",
+              "location": "New York",
+              "throughput_gbps": 67.3,
+              "served_areas": ["NYC_MANHATTAN", "NYC_BROOKLYN"]
+            }
+          ]
+        },
+        "access_network": {
+          "gnb_sites": [
+            {
+              "id": "gNB_NYC_001",
+              "location": {
+                "lat": 40.7128,
+                "lng": -74.0060,
+                "address": "Manhattan New York"
+              },
+              "status": "active",
+              "cells": [
+                {
+                  "cell_id": "CELL_NYC_001_001",
+                  "frequency_band": "n41",
+                  "bandwidth_mhz": 100,
+                  "max_users": 500,
+                  "current_users": 156,
+                  "coverage_radius_km": 0.8
+                }
+              ],
+              "backhaul": {
+                "connection_type": "fiber",
+                "capacity_mbps": 2000,
+                "utilization": 31.2,
+                "latency_ms": 1.8
+              },
+              "neighbors": ["gNB_NYC_002", "gNB_NYC_003"]
+            }
+          ]
+        }
+      }
+    },
+    "inter_region_connectivity": {
+      "links": [
+        {
+          "link_id": "INTERLINK_WEST_EAST",
+          "source_region": "US_WEST",
+          "dest_region": "US_EAST",
+          "capacity_gbps": 100,
+          "utilization": 34.7,
+          "latency_ms": 45.2,
+          "path": ["SF_CORE", "DENVER_RELAY", "CHICAGO_RELAY", "NYC_CORE"],
+          "redundancy_level": "dual_path"
+        }
+      ]
+    },
+    "service_areas": {
+      "SF_CENTRAL": {
+        "area_id": "SF_CENTRAL",
+        "name": "San Francisco Central",
+        "serving_cells": ["CELL_SF_001_001", "CELL_SF_001_002"],
+        "population_density": "high",
+        "service_type": "urban",
+        "peak_demand_gbps": 15.7,
+        "current_demand_gbps": 8.9
+      },
+      "SF_MISSION": {
+        "area_id": "SF_MISSION",
+        "name": "San Francisco Mission District",
+        "serving_cells": ["CELL_SF_002_001"],
+        "population_density": "high",
+        "service_type": "urban",
+        "peak_demand_gbps": 12.4,
+        "current_demand_gbps": 11.8,
+        "issues": ["Capacity exceeded", "Performance degraded"]
+      },
+      "SJ_DOWNTOWN": {
+        "area_id": "SJ_DOWNTOWN",
+        "name": "San Jose Downtown",
+        "serving_cells": ["CELL_SJ_001_001", "CELL_SJ_001_002"],
+        "population_density": "medium",
+        "service_type": "urban",
+        "peak_demand_gbps": 8.3,
+        "current_demand_gbps": 5.2
+      }
+    },
+    "network_slices": {
+      "slice_001": {
+        "slice_id": "slice_001",
+        "name": "Enhanced Mobile Broadband",
+        "type": "eMBB",
+        "sla_requirements": {
+          "min_throughput_mbps": 100,
+          "max_latency_ms": 20,
+          "availability_percent": 99.9
+        },
+        "current_performance": {
+          "avg_throughput_mbps": 187.3,
+          "avg_latency_ms": 15.4,
+          "availability_percent": 99.7
+        },
+        "allocated_resources": {
+          "bandwidth_percent": 60,
+          "compute_percent": 45,
+          "coverage_areas": ["SF_CENTRAL", "SF_MISSION", "NYC_MANHATTAN"]
+        }
+      },
+      "slice_002": {
+        "slice_id": "slice_002",
+        "name": "Ultra-Reliable Low Latency",
+        "type": "uRLLC",
+        "sla_requirements": {
+          "min_throughput_mbps": 50,
+          "max_latency_ms": 5,
+          "availability_percent": 99.999
+        },
+        "current_performance": {
+          "avg_throughput_mbps": 67.8,
+          "avg_latency_ms": 3.2,
+          "availability_percent": 99.998
+        },
+        "allocated_resources": {
+          "bandwidth_percent": 20,
+          "compute_percent": 30,
+          "coverage_areas": ["SF_CENTRAL", "NYC_MANHATTAN"]
+        }
+      }
+    },
+    "failure_scenarios": {
+      "single_gnb_failure": {
+        "scenario": "gNB_SF_002 failure",
+        "impact": {
+          "affected_users": 487,
+          "affected_area": "SF_MISSION",
+          "service_degradation": "complete_outage",
+          "backup_coverage": "partial_from_neighbors",
+          "estimated_recovery_minutes": 30
+        },
+        "mitigation": [
+          "Activate neighbor cell load balancing",
+          "Deploy mobile cell on wheels (COW)",
+          "Reroute traffic through gNB_SF_001 and gNB_SF_004"
+        ]
+      },
+      "core_network_failure": {
+        "scenario": "SMF_US_WEST_001 failure",
+        "impact": {
+          "affected_sessions": 9847,
+          "affected_regions": ["SF_CENTRAL", "SF_NORTH"],
+          "service_degradation": "session_establishment_failure",
+          "backup_capacity": "SMF_US_WEST_002_overload_risk",
+          "estimated_recovery_minutes": 15
+        },
+        "mitigation": [
+          "Automatic failover to SMF_US_WEST_002",
+          "Load balancing activation",
+          "Scale up backup SMF instances"
+        ]
+      },
+      "transport_failure": {
+        "scenario": "FIBER_SF_CORE_002 cut",
+        "impact": {
+          "affected_sites": ["gNB_SF_002"],
+          "affected_users": 487,
+          "service_degradation": "complete_outage",
+          "backup_path": "none_available",
+          "estimated_recovery_hours": 4
+        },
+        "mitigation": [
+          "Emergency fiber repair dispatch",
+          "Temporary microwave link deployment",
+          "Traffic redistribution to neighboring sites"
+        ]
+      }
+    }
+  }
+}

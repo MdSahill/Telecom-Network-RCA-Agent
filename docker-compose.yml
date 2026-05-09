@@ -1,0 +1,352 @@
+# Docker Compose configuration for Telecom RCA Agent System
+# Orchestrates all services required for the complete system
+
+version: '3.8'
+
+services:
+  # ==========================================
+  # Core Services
+  # ==========================================
+
+  # Main RCA Agent Application
+  telecom-rca-app:
+    build:
+      context: .
+      target: production
+    container_name: telecom-rca-app
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - DEBUG=false
+      - MILVUS_HOST=milvus
+      - REDIS_HOST=redis
+      - PROMETHEUS_SERVER_HOST=prometheus-server
+      - TICKETING_SERVER_HOST=ticketing-server
+      - TOPOLOGY_SERVER_HOST=topology-server
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      - milvus
+      - redis
+      - prometheus-server
+      - ticketing-server
+      - topology-server
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Streamlit Dashboard
+  telecom-rca-dashboard:
+    build:
+      context: .
+      target: runtime
+    container_name: telecom-rca-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - APP_HOST=telecom-rca-app
+    volumes:
+      - ./ui:/app/ui
+    depends_on:
+      - telecom-rca-app
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+    command: ["streamlit", "run", "ui/streamlit_dashboard.py", "--server.port=8501", "--server.address=0.0.0.0"]
+
+  # ==========================================
+  # Vector Database
+  # ==========================================
+
+  # Milvus Vector Database
+  milvus:
+    image: milvusdb/milvus:v2.3.2
+    container_name: milvus
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+    environment:
+      - ETCD_ENDPOINTS=etcd:2379
+      - MINIO_ADDRESS=minio:9000
+    volumes:
+      - milvus_data:/var/lib/milvus
+    depends_on:
+      - etcd
+      - minio
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+  # Etcd for Milvus
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.5
+    container_name: etcd
+    environment:
+      - ETCD_AUTO_COMPACTION_MODE=revision
+      - ETCD_AUTO_COMPACTION_RETENTION=1000
+      - ETCD_QUOTA_BACKEND_BYTES=4294967296
+      - ETCD_SNAPSHOT_COUNT=50000
+    volumes:
+      - etcd_data:/etcd
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+
+  # MinIO for Milvus
+  minio:
+    image: minio/minio:RELEASE.2023-03-20T20-16-18Z
+    container_name: minio
+    environment:
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+    volumes:
+      - minio_data:/data
+    command: minio server /data --console-address ":9001"
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+  # ==========================================
+  # Cache and Message Broker
+  # ==========================================
+
+  # Redis Cache
+  redis:
+    image: redis:7.2-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-}
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ==========================================
+  # MCP Servers
+  # ==========================================
+
+  # Prometheus Mock Server
+  prometheus-server:
+    build:
+      context: .
+      target: mcp-servers
+    container_name: prometheus-server
+    ports:
+      - "8001:8001"
+    environment:
+      - MCP_SERVER_TYPE=prometheus
+      - SERVER_PORT=8001
+    volumes:
+      - ./data/synthetic:/app/data/synthetic
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+    command: ["python", "-m", "mcp_servers.prometheus_server.server"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Ticketing System Server
+  ticketing-server:
+    build:
+      context: .
+      target: mcp-servers
+    container_name: ticketing-server
+    ports:
+      - "8002:8002"
+    environment:
+      - MCP_SERVER_TYPE=ticketing
+      - SERVER_PORT=8002
+      - DATABASE_URL=sqlite:///app/data/tickets.db
+    volumes:
+      - ticketing_data:/app/data
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+    command: ["python", "-m", "mcp_servers.ticketing_server.server"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Network Topology Server
+  topology-server:
+    build:
+      context: .
+      target: mcp-servers
+    container_name: topology-server
+    ports:
+      - "8003:8003"
+    environment:
+      - MCP_SERVER_TYPE=topology
+      - SERVER_PORT=8003
+    volumes:
+      - ./data/synthetic:/app/data/synthetic
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+    command: ["python", "-m", "mcp_servers.network_topology.server"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ==========================================
+  # Monitoring and Observability
+  # ==========================================
+
+  # Prometheus for Metrics Collection
+  prometheus:
+    image: prom/prometheus:v2.47.0
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+
+  # Grafana for Metrics Visualization
+  grafana:
+    image: grafana/grafana:10.2.0
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+
+  # ==========================================
+  # Development Services (Optional)
+  # ==========================================
+
+  # Jupyter Lab for Development and Analysis
+  jupyter:
+    build:
+      context: .
+      target: development
+    container_name: jupyter
+    ports:
+      - "8888:8888"
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    volumes:
+      - ./notebooks:/app/notebooks
+      - ./data:/app/data
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--NotebookApp.token=''"]
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+    profiles:
+      - development
+
+  # PostgreSQL for Advanced Analytics (Optional)
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=telecom_rca
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - telecom-rca-network
+    restart: unless-stopped
+    profiles:
+      - analytics
+
+# ==========================================
+# Networks
+# ==========================================
+networks:
+  telecom-rca-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+# ==========================================
+# Volumes
+# ==========================================
+volumes:
+  # Vector Database
+  milvus_data:
+    driver: local
+  etcd_data:
+    driver: local
+  minio_data:
+    driver: local
+
+  # Cache and Database
+  redis_data:
+    driver: local
+  ticketing_data:
+    driver: local
+  postgres_data:
+    driver: local
+
+  # Monitoring
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+# ==========================================
+# Health Check and Service Dependencies
+# ==========================================
+x-healthcheck-config: &healthcheck-config
+  interval: 30s
+  timeout: 10s
+  retries: 3
+  start_period: 30s

@@ -1,0 +1,1 @@
+"""Ticketing system MCP server for incident management and tracking."""

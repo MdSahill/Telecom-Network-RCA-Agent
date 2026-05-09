@@ -1,0 +1,1 @@
+"""Prometheus MCP server for exposing network metrics and alerts."""
